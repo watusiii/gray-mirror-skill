@@ -1,32 +1,30 @@
 # Gray Mirror
 
-**Make the unseen seen.**
+**Make the unseen seen.** Turn your money, energy, habits, team or game economy into a stock-and-flow map, then run it and watch what happens.
 
-![A Gray Mirror map of an indie creator: money, audience, and works, with the flows that fill and drain them](docs/hero.svg)
+![Gray Mirror running in Claude: a small studio's money and followers play out over 52 weeks](docs/demo.gif)
 
-**[Watch the demo](docs/demo.mp4)**
+Gray Mirror is a skill for Claude. It also works on its own as one web page. Two files. No install wizard. No modeling degree.
 
-Gray Mirror is a skill for Claude that turns your situation into a living stock-and-flow map and runs it.
+## Try it in under a minute
 
-Talk to Claude about your money, your energy, your habits, your team, your game economy. Anything that piles up and drains. Claude draws the map. You guess what happens. You hit Run and watch it play out week by week. Then you change one thing and run it again.
+No Claude needed for this one.
 
-Two files. No install wizard. No modeling degree.
+1. On this page click **Code**, then **Download ZIP**, and unzip it.
+2. Open `gray-mirror/renderer.html` in your browser. A bathtub is already loaded: water comes in at 3 a week and drains at 10%.
+3. Guess where the water settles. Hit **Run**.
+4. Change `= 3` to `= 6` on the Filling line. Guess again. Run it again.
 
-## Why I made this
+Next, paste in `examples/indie-creator.txt` and change the numbers to yours.
 
-I'm an artist and a builder, not a computer scientist.
+## What it's for
 
-For about two years I was trying to make a tool that would let me see my own life as a system. People, money, visions, tools, all connected, all affecting each other. I kept circling it because I didn't have the vocabulary yet. When I finally found it, in Donella Meadows and the people who came before her, I realized I'd already been building the thing.
+Anything that piles up and drains. Say one of these to Claude once the skill is added:
 
-I was tired of being clever and not intelligent. Clever is tweaking the numbers. Intelligent is seeing the structure that makes the numbers. Most of us never get shown that structure. We just feel it.
-
-The tools that exist for this are powerful, but they're built for specialists. I wanted something you could open in a conversation and get in a minute. I want to be the kind of artist a computer scientist hangs out with, and I want everyone else to get to hang out too.
-
-The world would be a better place if more of us thought in systems. My pain to yours. This is for humans.
-
-Some call this systems thinking. Some call it something older.
-
-Law Watusi
+- "Map my money for the next year."
+- "Why do I keep burning out? Draw it."
+- "Model the economy of my game."
+- "What happens to my audience if I post twice as often?"
 
 ## How it works
 
@@ -35,27 +33,20 @@ Law Watusi
 3. **Run it.** Watch every stock move, week by week.
 4. **Change one thing.** "What if I cut this in half?" One line changes, and you run it again.
 
-## Get it
+## Add it to Claude
 
 ### In the Claude app (web, desktop, mobile)
-1. Download the `gray-mirror` folder from this repo and zip it.
-2. In Claude, go to **Settings > Capabilities** and make sure **Code execution and file creation** is on.
-3. Go to **Customize > Skills**, click **+**, then **+ Create skill**, then **Upload a skill**, and upload the zip.
+1. Take the `gray-mirror` folder from the download and zip it.
+2. In Claude, go to **Settings > Capabilities** and turn on **Create and edit files** (older layout: **Code execution and file creation**).
+3. Click **Plugins** in the sidebar, then **Add**, then **Upload plugin**, and upload the zip. If your sidebar says **Customize** instead, go to **Customize > Skills**, click **+**, then **+ Create skill**, then **Upload a skill**.
 4. Start a chat and say something like *"Map my money for the next year."*
+
+On a Team or Enterprise plan, an owner has to allow skills first.
 
 Full steps from Anthropic: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ### In Claude Code
 Put the `gray-mirror` folder in `~/.claude/skills/`. Skills you've added in the Claude app also sync to Claude Code when you sign in with the same account.
-
-### Without Claude
-Open `gray-mirror/renderer.html` in any browser, paste a model into the box, and hit Run. The `examples` folder has a couple to start with.
-
-## Things to say to Claude
-- "Map my money for the next year."
-- "Why do I keep burning out? Draw it."
-- "Model the economy of my game."
-- "What happens to my audience if I post twice as often?"
 
 ## The notation
 
@@ -85,9 +76,25 @@ loop   B  Money, Living
 
 Open `examples/bathtub.txt`. Water flows in at 3 per tick and drains at 10% of whatever is in the tub. Where does it settle?
 
-Find the level where the drain takes exactly 3: 3 = 0.1 × water, so the water settles at **30**. It gets there no matter where it starts. Double the faucet and it settles at 60. Halve the drain and it also settles at 60.
+Find the level where the drain takes exactly 3: 3 = 0.1 × water, so the water settles at **30**. It gets there no matter where it starts. Double the faucet and it settles at 60. Halve the drain and it also settles at 60, only slower: the run stops at 52 with the water at 63 and still falling.
 
 That's the whole game: **the level is set by the structure, not by how hard you push.**
+
+## Why I made this
+
+I'm an artist and a builder, not a computer scientist.
+
+For about two years I was trying to make a tool that would let me see my own life as a system. People, money, visions, tools, all connected, all affecting each other. I kept circling it because I didn't have the vocabulary yet. When I finally found it, in Donella Meadows and the people who came before her, I realized I'd already been building the thing.
+
+I was tired of being clever and not intelligent. Clever is tweaking the numbers. Intelligent is seeing the structure that makes the numbers. Most of us never get shown that structure. We just feel it.
+
+The tools that exist for this are powerful, but they're built for specialists. I wanted something you could open in a conversation and get in a minute. I want to be the kind of artist a computer scientist hangs out with, and I want everyone else to get to hang out too.
+
+The world would be a better place if more of us thought in systems. My pain to yours. This is for humans.
+
+Some call this systems thinking. Some call it something older.
+
+Law Watusi
 
 ## Credits
 
@@ -109,4 +116,4 @@ If Gray Mirror shows you something, tell me what you saw.
 
 ## License
 
-MIT. 
+MIT. See [LICENSE](LICENSE).
